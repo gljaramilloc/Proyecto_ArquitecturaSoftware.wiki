@@ -1,79 +1,42 @@
-# Guía de Laravel Pint
+# Guías de Arquitectura y Patrones
 
-Laravel Pint es el formateador de código PHP del proyecto. Se instala como dependencia de desarrollo en `JeWeblryStore/composer.json` y actualmente se utiliza la versión definida por `laravel/pint: ^1.27`.
+Este documento contiene únicamente los patrones arquitectónicos y las reglas de separación de responsabilidades del proyecto. Las reglas automáticas de formato PHP se documentan en [LARAVEL_PINT_GUIDELINES.md](LARAVEL_PINT_GUIDELINES.md).
 
-## Configuración actual
+## Rutas
 
-El proyecto no contiene `pint.json`, `.pint.json`, `pint.php` ni otro archivo de configuración de Pint. Por tanto, Pint utiliza su configuración integrada predeterminada, cuyo preset es `laravel`.
+En [JeWeblryStore/routes/web.php](JeWeblryStore/routes/web.php), las rutas solo deben dirigir las solicitudes hacia métodos de controladores.
 
-El preset Laravel aplica reglas de estilo PHP basadas en PHP-CS-Fixer y cubre principalmente:
+* No incluir lógica de negocio, cálculos, cierres que retornen vistas ni respuestas directas.
+* Mantener un único estilo de declaración de rutas en todo el proyecto.
+* Usar `Route::resource()` cuando el recurso implemente las cinco operaciones CRUD estándar: `index`, `create`, `store`, `show` y `destroy`.
 
-* formato compatible con PSR-12 y las convenciones habituales de Laravel;
-* indentación, espacios, saltos de línea y llaves;
-* organización de imports y declaraciones;
-* formato consistente de arrays, argumentos, operadores y estructuras de control;
-* limpieza de sintaxis y ajustes de estilo que no cambian la lógica de la aplicación.
+## Controladores
 
-Pint solo formatea archivos PHP que encuentre en las rutas indicadas. No valida las reglas arquitectónicas de [CODING_GUIDELINES.md](CODING_GUIDELINES.md), como el uso de getters, el empaquetado `$viewData` o la carga ansiosa de relaciones.
+Los controladores coordinan la solicitud y delegan el trabajo a la capa correspondiente, sin contener elementos visuales ni HTML.
 
-## Comandos del proyecto
+* Empaquetar todos los datos enviados a una vista en un único arreglo asociativo, normalmente `$viewData`.
+* Declarar explícitamente los tipos de argumentos y el tipo de retorno de todos los métodos.
+* Delegar la validación de formularios a clases `Form Request` en `App\Http\Requests`.
+* Extraer la lógica repetida a una clase o servicio compartido.
+* Importar modelos, requests y clases con directivas `use` al inicio del archivo.
 
-Ejecutar los comandos desde `JeWeblryStore`:
+## Modelos y encapsulamiento
 
-```bash
-cd JeWeblryStore
-```
+Los modelos de [JeWeblryStore/app/Models](JeWeblryStore/app/Models) son la frontera de acceso a los datos de Eloquent.
 
-Comprobar el formato sin modificar archivos:
+* Incluir en la cabecera de cada modelo un docblock `@property` con todas sus columnas y tipos.
+* Definir getters y setters tradicionales para todos los atributos, incluyendo `createdAt`, `updatedAt` y las claves foráneas.
+* No acceder directamente a propiedades de un modelo. Leer mediante getters o `getAttribute()` y modificar mediante setters o `setAttribute()`.
+* Declarar explícitamente `$fillable` o `$guarded` para controlar la asignación masiva.
+* Encapsular las relaciones con getters explícitos, como `getComments()` o `getJewels()`, en lugar de consumir propiedades mágicas de Eloquent.
+* Aplicar carga ansiosa con `with([...])` antes de iterar relaciones para evitar consultas N+1.
 
-```bash
-./vendor/bin/pint --test
-```
+## Vistas Blade
 
-Aplicar el formato a todo el proyecto:
+Las vistas en [JeWeblryStore/resources/views](JeWeblryStore/resources/views) pertenecen exclusivamente a la capa de presentación.
 
-```bash
-./vendor/bin/pint
-```
-
-Aplicar el formato solo a archivos modificados y no confirmados:
-
-```bash
-./vendor/bin/pint --dirty
-```
-
-Formatear una carpeta o archivo concreto:
-
-```bash
-./vendor/bin/pint app/Models
-./vendor/bin/pint app/Http/Controllers
-./vendor/bin/pint app/Models/Jewel.php
-```
-
-Mostrar más información durante la ejecución:
-
-```bash
-./vendor/bin/pint -v
-```
-
-## Configuración explícita
-
-Si el proyecto necesita apartarse del preset predeterminado, debe añadirse un archivo `pint.json` en la raíz de `JeWeblryStore`. La configuración debe ser mínima y mantenerse alineada con las convenciones Laravel del proyecto.
-
-Ejemplo:
-
-```json
-{
-    "preset": "laravel"
-}
-```
-
-Los presets se pueden consultar y seleccionar con `--preset`. También se puede indicar una configuración concreta con `--config=CONFIG`. La opción `--no-config` ignora los archivos de configuración encontrados.
-
-## Checklist
-
-Antes de entregar cambios:
-
-1. Ejecutar `./vendor/bin/pint --test` para comprobar el formato.
-2. Si falla, ejecutar `./vendor/bin/pint` y revisar los cambios generados.
-3. Confirmar por separado las reglas de arquitectura en [CODING_GUIDELINES.md](CODING_GUIDELINES.md).
+* Usar Blade y sus directivas; no escribir bloques de PHP puro.
+* Leer los atributos de modelos mediante sus getters y nunca mediante propiedades directas.
+* No incluir texto estático en el HTML. Usar archivos de traducción mediante `__('file.key')` o `@lang('file.key')`.
+* Todas las pantallas deben incluir el componente `<x-language-switch />`, preferiblemente desde el layout principal.
+* Las cadenas nuevas deben registrarse tanto en inglés como en español.
