@@ -84,5 +84,4 @@ flowchart TB
     class Jewel,Category,Order,OrderItem,Payment,Status,User model;
     class VHome,VCart,VOrders,VPayments,VProfile view;
     class DB db;
-    ...
 ```
