@@ -1,23 +1,22 @@
 ```mermaid
 flowchart TB
-
-    %% --- CLIENTE ---
-    subgraph CLIENTE ["Lado del Cliente"]
-        Browser["Navegador Web<br/>(Peticiones HTTP: GET, POST, PUT)"]
+    %% --- CLIENT SIDE ---
+    subgraph CLIENT ["Client Side"]
+        Browser["Web Browser<br/>(HTTP Requests: GET, POST, PUT)"]
     end
 
-    %% --- SERVIDOR ---
-    subgraph SERVIDOR ["Lado del Servidor (Laravel Framework)"]
+    %% --- SERVER SIDE ---
+    subgraph SERVER ["Server Side (Laravel Framework)"]
 
-        subgraph ENRUTAMIENTO ["Capa de Entrada & Enrutamiento (routes/web.php)"]
+        subgraph ROUTING ["Entry & Routing Layer (routes/web.php)"]
             Router["Web Router<br/><code>/cart</code>, <code>/orders</code>, <code>/profile</code>, <code>/payments</code>..."]
             Middleware["Middleware: <code>auth</code>"]
-            FormRequests["Form Requests (Validación)<br/><code>StorePaymentRequest</code><br/><code>UpdateProfileRequest</code>"]
+            FormRequests["Form Requests (Validation)<br/><code>StorePaymentRequest</code><br/><code>UpdateProfileRequest</code>"]
         end
 
-        subgraph MVC ["Patrón Modelo - Vista - Controlador"]
+        subgraph MVC ["Model - View - Controller (MVC)"]
             
-            subgraph CONTROLADORES ["Controladores (app/Http/Controllers)"]
+            subgraph CONTROLLERS ["Controllers Layer (app/Http/Controllers)"]
                 CartCtrl["CartController"]
                 OrderCtrl["OrderController"]
                 PaymentCtrl["PaymentController"]
@@ -26,7 +25,7 @@ flowchart TB
                 LangCtrl["LanguageController"]
             end
 
-            subgraph MODELOS ["Modelos Eloquent (app/Models)"]
+            subgraph MODELS ["Eloquent Models Layer (app/Models)"]
                 Jewel["Jewel"]
                 Category["Category"]
                 Order["Order"]
@@ -36,7 +35,7 @@ flowchart TB
                 User["User"]
             end
 
-            subgraph VISTAS ["Vistas Blade (resources/views)"]
+            subgraph VIEWS ["Blade Views Layer (resources/views)"]
                 VHome["home/ (*.blade.php)"]
                 VCart["cart/index.blade.php"]
                 VOrders["orders/ (index, show)"]
@@ -45,32 +44,32 @@ flowchart TB
             end
         end
 
-        subgraph PERSISTENCIA ["Capa de Datos"]
-            DB[(Base de Datos SQL<br/>Tablas: jewels, orders, order_items, payments...)]
+        subgraph PERSISTENCE ["Persistence / Database Layer"]
+            DB[(Relational SQL Database<br/>Tables: jewels, orders, order_items, payments...)]
         end
 
     end
 
-    %% --- CONEXIONES CLIENTE-SERVIDOR ---
-    Browser -->|"1. HTTP Request (URI + Verbo)"| Router
+    %% --- CLIENT-SERVER INTERACTIONS ---
+    Browser -->|"1. HTTP Request (URI + HTTP Verb)"| Router
     Router --> Middleware
     Middleware --> FormRequests
-    FormRequests -->|"2. Despacho a método"| CONTROLADORES
+    FormRequests -->|"2. Dispatches to controller action"| CONTROLLERS
 
-    %% --- CONTROLADORES A MODELOS ---
-    CartCtrl & OrderCtrl & PaymentCtrl & ProfileCtrl -->|"3. Operaciones CRUD / Consultas"| MODELOS
-    MODELOS -->|"4. Queries SQL (Eloquent ORM)"| DB
-    DB -->|"5. Filas / Resultados"| MODELOS
-    MODELOS -->|"6. Instancias y colecciones"| CONTROLADORES
+    %% --- CONTROLLERS TO MODELS ---
+    CartCtrl & OrderCtrl & PaymentCtrl & ProfileCtrl -->|"3. Query / CRUD operations"| MODELS
+    MODELS -->|"4. SQL Queries (Eloquent ORM)"| DB
+    DB -->|"5. Rows / Records"| MODELS
+    MODELS -->|"6. Model instances & collections"| CONTROLLERS
 
-    %% --- CONTROLADORES A VISTAS ---
-    CONTROLADORES -->|"7. Inyecta datos (view('ruta', $data))"| VISTAS
-    VISTAS --->|"8. HTML compilado por Blade"| CONTROLADORES
+    %% --- CONTROLLERS TO VIEWS ---
+    CONTROLLERS -->|"7. Injects data (view('route', $data))"| VIEWS
+    VIEWS ---->|"8. HTML compiled by Blade Engine"| CONTROLLERS
 
-    %% --- RESPUESTA AL CLIENTE ---
-    CONTROLADORES -->|"9. HTTP Response (Status 200/302 + HTML)"| Browser
+    %% --- RESPONSE TO CLIENT ---
+    CONTROLLERS -->|"9. HTTP Response (Status 200/302 + HTML)"| Browser
 
-    %% --- ESTILOS ---
+    %% --- STYLING ---
     classDef client fill:#e1f5fe,stroke:#0288d1,stroke-width:2px,color:#01579b;
     classDef route fill:#ede7f6,stroke:#5e35b1,stroke-width:2px,color:#311b92;
     classDef ctrl fill:#fff3e0,stroke:#f57c00,stroke-width:2px,color:#e65100;
