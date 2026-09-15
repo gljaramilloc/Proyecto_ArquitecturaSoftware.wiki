@@ -1,86 +1,69 @@
 ```mermaid
-flowchart TB
-    %% --- CLIENT SIDE ---
-    subgraph CLIENT ["Client Side"]
-        Browser["Web Browser<br/>(HTTP Requests: GET, POST, PUT)"]
+flowchart TD
+    %% --- 1. CLIENTE ---
+    subgraph S1 ["1. Capa Cliente (Frontend)"]
+        Browser["Navegador Web<br/>(Petición HTTP: GET, POST, PUT)"]
     end
 
-    %% --- SERVER SIDE ---
-    subgraph SERVER ["Server Side (Laravel Framework)"]
-
-        subgraph ROUTING ["Entry & Routing Layer (routes/web.php)"]
-            Router["Web Router<br/><code>/cart</code>, <code>/orders</code>, <code>/profile</code>, <code>/payments</code>..."]
-            Middleware["Middleware: <code>auth</code>"]
-            FormRequests["Form Requests (Validation)<br/><code>StorePaymentRequest</code><br/><code>UpdateProfileRequest</code>"]
-        end
-
-        subgraph MVC ["Model - View - Controller (MVC)"]
-            
-            subgraph CONTROLLERS ["Controllers Layer (app/Http/Controllers)"]
-                CartCtrl["CartController"]
-                OrderCtrl["OrderController"]
-                PaymentCtrl["PaymentController"]
-                ProfileCtrl["ProfileController"]
-                HomeCtrl["HomeController"]
-                LangCtrl["LanguageController"]
-            end
-
-            subgraph MODELS ["Eloquent Models Layer (app/Models)"]
-                Jewel["Jewel"]
-                Category["Category"]
-                Order["Order"]
-                OrderItem["OrderItem"]
-                Payment["Payment"]
-                Status["Status"]
-                User["User"]
-            end
-
-            subgraph VIEWS ["Blade Views Layer (resources/views)"]
-                VHome["home/ (*.blade.php)"]
-                VCart["cart/index.blade.php"]
-                VOrders["orders/ (index, show)"]
-                VPayments["payments/ (create, show)"]
-                VProfile["profile/edit.blade.php"]
-            end
-        end
-
-        subgraph PERSISTENCE ["Persistence / Database Layer"]
-            DB[(Relational SQL Database<br/>Tables: jewels, orders, order_items, payments...)]
-        end
-
+    %% --- 2. ENTRADA Y SEGURIDAD ---
+    subgraph S2 ["2. Entrada, Enrutamiento y Middleware"]
+        Router["routes/web.php<br/>(Mapeo de URIs)"]
+        Middleware["Middleware: auth / SetLocale<br/>(Filtro de Sesión e Idioma)"]
+        FormReq["Form Requests<br/>(StorePayment / UpdateProfile)"]
     end
 
-    %% --- CLIENT-SERVER INTERACTIONS ---
-    Browser -->|"1. HTTP Request (URI + HTTP Verb)"| Router
-    Router --> Middleware
-    Middleware --> FormRequests
-    FormRequests -->|"2. Dispatches to controller action"| CONTROLLERS
+    %% --- 3. CONTROLADORES ---
+    subgraph S3 ["3. Capa Controlador (app/Http/Controllers)"]
+        CartHome["CartController / HomeController"]
+        OrderPay["OrderController / PaymentController"]
+        UserAuth["ProfileController / Auth Controllers"]
+    end
 
-    %% --- CONTROLLERS TO MODELS ---
-    CartCtrl & OrderCtrl & PaymentCtrl & ProfileCtrl -->|"3. Query / CRUD operations"| MODELS
-    MODELS -->|"4. SQL Queries (Eloquent ORM)"| DB
-    DB -->|"5. Rows / Records"| MODELS
-    MODELS -->|"6. Model instances & collections"| CONTROLLERS
+    %% --- 4. MODELO Y VISTA EN PARALELO ---
+    subgraph S4A ["4A. Capa Modelo y Persistencia"]
+        EloqModels["Modelos Eloquent:<br/>Jewel, Category, Order,<br/>OrderItem, Payment, Status, User"]
+        DB[(Base de Datos SQL<br/>Tablas Relacionales)]
+    end
 
-    %% --- CONTROLLERS TO VIEWS ---
-    CONTROLLERS -->|"7. Injects data (view('route', $data))"| VIEWS
-    VIEWS ---->|"8. HTML compiled by Blade Engine"| CONTROLLERS
+    subgraph S4B ["4B. Capa Vista (resources/views)"]
+        BladeViews["Vistas Blade:<br/>cart/, orders/, payments/,<br/>profile/, home/, auth/*"]
+        Layout["Layout Base<br/>(layouts/app.blade.php)"]
+    end
 
-    %% --- RESPONSE TO CLIENT ---
-    CONTROLLERS -->|"9. HTTP Response (Status 200/302 + HTML)"| Browser
+    %% --- 5. RESPUESTA Y SALIDA ---
+    subgraph S5 ["5. Salida y Renderizado Final"]
+        HTTPResponse["Respuesta HTTP (200 OK / 302)<br/>(HTML5 Compilado)"]
+        DOMRender["Navegador del Usuario<br/>(Construcción del DOM y Vista Final)"]
+    end
 
-    %% --- STYLING ---
-    classDef client fill:#e1f5fe,stroke:#0288d1,stroke-width:2px,color:#01579b;
-    classDef route fill:#ede7f6,stroke:#5e35b1,stroke-width:2px,color:#311b92;
-    classDef ctrl fill:#fff3e0,stroke:#f57c00,stroke-width:2px,color:#e65100;
-    classDef model fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1b5e20;
-    classDef view fill:#fce4ec,stroke:#c2185b,stroke-width:2px,color:#880e4f;
-    classDef db fill:#f5f5f5,stroke:#424242,stroke-width:2px,color:#212121;
+    %% --- ENLACES ESTRICTAMENTE DESCENDENTES ---
+    Browser -->|"1. HTTP Request"| Router
+    Router -->|"2. Filtra sesión"| Middleware
+    Middleware -->|"3. Valida datos"| FormReq
+    FormReq -->|"4. Despacha acción"| CartHome & OrderPay & UserAuth
+
+    CartHome & OrderPay & UserAuth -->|"5. Consultas / CRUD"| EloqModels
+    EloqModels <-->|"6. SQL Queries"| DB
+
+    CartHome & OrderPay & UserAuth -->|"7. Inyecta datos"| BladeViews
+    BladeViews --> Layout
+    Layout -->|"8. Blade compila HTML"| HTTPResponse
+    HTTPResponse -->|"9. Entrega respuesta"| DOMRender
+
+    %% --- ESTILOS ---
+    classDef client fill:#e0f2fe,stroke:#0284c7,stroke-width:1.5px,color:#0369a1;
+    classDef route fill:#ede7f6,stroke:#5e35b1,stroke-width:1.5px,color:#311b92;
+    classDef ctrl fill:#fffbeb,stroke:#d97706,stroke-width:1.5px,color:#92400e;
+    classDef model fill:#ecfdf5,stroke:#059669,stroke-width:1.5px,color:#065f46;
+    classDef view fill:#fdf2f8,stroke:#db2777,stroke-width:1.5px,color:#9d174d;
+    classDef resp fill:#f0fdf4,stroke:#16a34a,stroke-width:1.5px,color:#14532d;
+    classDef db fill:#f1f5f9,stroke:#475569,stroke-width:1.5px,color:#1e293b;
 
     class Browser client;
-    class Router,Middleware,FormRequests route;
-    class CartCtrl,OrderCtrl,PaymentCtrl,ProfileCtrl,HomeCtrl,LangCtrl ctrl;
-    class Jewel,Category,Order,OrderItem,Payment,Status,User model;
-    class VHome,VCart,VOrders,VPayments,VProfile view;
+    class Router,Middleware,FormReq route;
+    class CartHome,OrderPay,UserAuth ctrl;
+    class EloqModels model;
     class DB db;
+    class BladeViews,Layout view;
+    class HTTPResponse,DOMRender resp;
 ```
