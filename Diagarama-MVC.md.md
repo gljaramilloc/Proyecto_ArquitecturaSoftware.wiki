@@ -1,69 +1,61 @@
 ```mermaid
 flowchart TD
-    %% --- 1. CLIENTE ---
-    subgraph S1 ["1. Capa Cliente (Frontend)"]
-        Browser["Navegador Web<br/>(Petición HTTP: GET, POST, PUT)"]
+    subgraph CLIENTE["1. Capa Cliente (Frontend / Navegador)"]
+        UI["Interfaz de Usuario (Navegador Web)"]
+        Assets["Assets Estáticos (CSS, JS, Imágenes)"]
     end
 
-    %% --- 2. ENTRADA Y SEGURIDAD ---
-    subgraph S2 ["2. Entrada, Enrutamiento y Middleware"]
-        Router["routes/web.php<br/>(Mapeo de URIs)"]
-        Middleware["Middleware: auth / SetLocale<br/>(Filtro de Sesión e Idioma)"]
-        FormReq["Form Requests<br/>(StorePayment / UpdateProfile)"]
+    subgraph SERVIDOR["2. Capa Servidor & Enrutamiento (HTTP Entrypoint)"]
+        WebServer["Servidor Web (Apache / Nginx / Artisan Serve)"]
+        FrontController["Punto de Entrada (public/index.php)"]
+        Router["Enrutador Laravel (routes/web.php)"]
+        Middleware["Middlewares (SetLocale, Auth, Session)"]
     end
 
-    %% --- 3. CONTROLADORES ---
-    subgraph S3 ["3. Capa Controlador (app/Http/Controllers)"]
-        CartHome["CartController / HomeController"]
-        OrderPay["OrderController / PaymentController"]
-        UserAuth["ProfileController / Auth Controllers"]
+    subgraph CONTROLADOR["3. Capa Controlador (Lógica de Aplicación)"]
+        FormRequests["Validación (Form Requests: StoreJewelRequest, etc.)"]
+        StoreControllers["Controladores Tienda (JewelController, CartController, OrderController)"]
+        AdminControllers["Controladores Admin (AdminJewelController, AdminCategoryController)"]
+        AuthControllers["Controladores Auth (Login, Register, Password)"]
+        Services["Servicios (ImageUploadService)"]
     end
 
-    %% --- 4. MODELO Y VISTA EN PARALELO ---
-    subgraph S4A ["4A. Capa Modelo y Persistencia"]
-        EloqModels["Modelos Eloquent:<br/>Jewel, Category, Order,<br/>OrderItem, Payment, Status, User"]
-        DB[(Base de Datos SQL<br/>Tablas Relacionales)]
+    subgraph MODELO["4. Capa Modelo (Datos y Lógica de Negocio)"]
+        EloquentModels["Modelos Eloquent (Jewel, Category, Order, OrderItem, Payment, User, Status)"]
+        Database[("Base de Datos Relacional (MySQL / SQLite)")]
     end
 
-    subgraph S4B ["4B. Capa Vista (resources/views)"]
-        BladeViews["Vistas Blade:<br/>cart/, orders/, payments/,<br/>profile/, home/, auth/*"]
-        Layout["Layout Base<br/>(layouts/app.blade.php)"]
+    subgraph VISTA["5. Capa Vista (Motor de Plantillas Blade)"]
+        BladeLayouts["Plantillas Base (layouts/app.blade.php)"]
+        BladeViews["Vistas de Páginas (Home, Jewels, Cart, Orders, Admin)"]
+        LangFiles["Traducciones (lang/es, lang/en)"]
     end
 
-    %% --- 5. RESPUESTA Y SALIDA ---
-    subgraph S5 ["5. Salida y Renderizado Final"]
-        HTTPResponse["Respuesta HTTP (200 OK / 302)<br/>(HTML5 Compilado)"]
-        DOMRender["Navegador del Usuario<br/>(Construcción del DOM y Vista Final)"]
-    end
+    %% Relaciones
+    UI -->|"Petición HTTP (GET, POST, PUT, DELETE)"| WebServer
+    WebServer --> FrontController
+    FrontController --> Router
+    Router --> Middleware
+    Middleware --> FormRequests
+    FormRequests --> StoreControllers
+    FormRequests --> AdminControllers
+    Middleware --> AuthControllers
 
-    %% --- ENLACES ESTRICTAMENTE DESCENDENTES ---
-    Browser -->|"1. HTTP Request"| Router
-    Router -->|"2. Filtra sesión"| Middleware
-    Middleware -->|"3. Valida datos"| FormReq
-    FormReq -->|"4. Despacha acción"| CartHome & OrderPay & UserAuth
+    StoreControllers --> Services
+    AdminControllers --> Services
 
-    CartHome & OrderPay & UserAuth -->|"5. Consultas / CRUD"| EloqModels
-    EloqModels <-->|"6. SQL Queries"| DB
+    StoreControllers -->|"Consulta / Mutación"| EloquentModels
+    AdminControllers -->|"Consulta / Mutación"| EloquentModels
+    AuthControllers -->|"Consulta / Mutación"| EloquentModels
 
-    CartHome & OrderPay & UserAuth -->|"7. Inyecta datos"| BladeViews
-    BladeViews --> Layout
-    Layout -->|"8. Blade compila HTML"| HTTPResponse
-    HTTPResponse -->|"9. Entrega respuesta"| DOMRender
+    EloquentModels <-->|"Consultas SQL / ORM"| Database
 
-    %% --- ESTILOS ---
-    classDef client fill:#e0f2fe,stroke:#0284c7,stroke-width:1.5px,color:#0369a1;
-    classDef route fill:#ede7f6,stroke:#5e35b1,stroke-width:1.5px,color:#311b92;
-    classDef ctrl fill:#fffbeb,stroke:#d97706,stroke-width:1.5px,color:#92400e;
-    classDef model fill:#ecfdf5,stroke:#059669,stroke-width:1.5px,color:#065f46;
-    classDef view fill:#fdf2f8,stroke:#db2777,stroke-width:1.5px,color:#9d174d;
-    classDef resp fill:#f0fdf4,stroke:#16a34a,stroke-width:1.5px,color:#14532d;
-    classDef db fill:#f1f5f9,stroke:#475569,stroke-width:1.5px,color:#1e293b;
+    StoreControllers -.->|"Inyecta datos en"| BladeViews
+    AdminControllers -.->|"Inyecta datos en"| BladeViews
+    AuthControllers -.->|"Inyecta datos en"| BladeViews
 
-    class Browser client;
-    class Router,Middleware,FormReq route;
-    class CartHome,OrderPay,UserAuth ctrl;
-    class EloqModels model;
-    class DB db;
-    class BladeViews,Layout view;
-    class HTTPResponse,DOMRender resp;
+    BladeViews --> BladeLayouts
+    LangFiles -.-> BladeViews
+    BladeLayouts -->|"HTML Renderizado"| UI
+    Assets -.-> UI
 ```
