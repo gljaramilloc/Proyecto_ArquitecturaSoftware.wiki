@@ -13,10 +13,10 @@ Welcome to the official technical and architectural documentation for **JeWeblry
 
 | Name | Role / Responsibility | GitHub Profile |
 | :--- | :--- | :--- |
-| **Samuel Madrid Ossa** | Backend / Architect | [@HardlinePizza21](https://github.com/HardlinePizza21) |
-| **David Felipe Rios** | Developer 1 | [@davidfra2](https://github.com/davidfra2) |
-| **Gisel Lorena Jaramillo** | Developer 2 / Design | [@gljaramilloc](https://github.com/gljaramilloc) |
-| **Johan Mesa Vanegas** | Developer 3 | [@cirkandia](https://github.com/cirkandia) |
+| **Samuel Madrid Ossa** | Developer 1 / Architect | [@HardlinePizza21](https://github.com/HardlinePizza21) |
+| **David Felipe Rios** | Developer 2 | [@davidfra2](https://github.com/davidfra2) |
+| **Gisel Lorena Jaramillo** | Developer 3 / Design | [@gljaramilloc](https://github.com/gljaramilloc) |
+| **Johan Mesa Vanegas** | Developer 4 | [@cirkandia](https://github.com/cirkandia) |
 
 ###  3. Requirements & Domain Modeling
 * [Definitive Verbal Model](https://github.com/gljaramilloc/Proyecto_ArquitecturaSoftware/wiki/Definitive-Verbal-Model) — Business logic rules, functional specifications, and use cases.
