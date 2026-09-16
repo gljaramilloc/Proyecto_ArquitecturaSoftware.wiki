@@ -14,7 +14,7 @@ Welcome to the official technical and architectural documentation for **JeWeblry
 | Name | Role / Responsibility | GitHub Profile |
 | :--- | :--- | :--- |
 | **Samuel Madrid Ossa** | Backend / Architect | [HardlinePizza21) |
-| **David Felipe Rios ** | Developer 1| [davidfra2) |
+| **David Felipe Rios ** | Developer 1 | [davidfra2) |
 | **Gisel Lorena Jaramillo** | Developer 2 / Desing| [gljaramilloc) |
 | **Johan Mesa Vanegas** | Developer 3| [cirkandia) |
 
