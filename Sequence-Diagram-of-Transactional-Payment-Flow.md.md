@@ -1,41 +1,53 @@
 ```mermaid
-sequenceDiagram
-    autonumber
-    actor Client as "Web Browser (Client)"
-    participant Route as "routes/web.php"
-    participant Mid as "Middleware (auth)"
-    participant Req as "StorePaymentRequest"
-    participant Ctrl as "PaymentController (store)"
-    participant MOrder as "Model: Order"
-    participant MPay as "Model: Payment"
-    participant DB as "Database (SQL)"
-    participant View as "Blade (payments.show)"
+graph TD
+    %% Inicio del flujo
+    Navegador((Navegador Web))
 
-    Client->>Route: POST /orders/15/payment + Form Data
-    Route->>Mid: Verify active authenticated session
-    Mid->>Req: Validate payment payload rules
-    Req->>Ctrl: Pass validated data to store() action
+    %% Enrutamiento
+    subgraph Enrutamiento [Capa de Enrutamiento]
+        Rutas(Rutas Web<br>routes/)
+    end
+
+    %% Controladores específicos del proyecto
+    subgraph Capa_Controladores [Capa de Controladores]
+        AuthC[Auth Controllers<br>Login, Register, etc.]
+        AdminC[Admin Controllers<br>AdminJewel, AdminCategory]
+        ShopC[Tienda Controllers<br>Jewel, Category, Order, Cart]
+    end
+
+    %% Modelos específicos
+    subgraph Capa_Modelos [Capa de Modelos]
+        UserM[User]
+        JewelM[Jewel & Category]
+        OrderM[Order & Payment]
+    end
+
+    %% Vistas
+    subgraph Capa_Vistas [Capa de Vistas]
+        BladeViews[Plantillas Blade<br>.blade.php]
+    end
+
+    %% Base de datos
+    DB[(Base de Datos)]
+
+    %% Interacciones paso a paso
+    Navegador -- "1. Petición URL (GET/POST)" --> Rutas
     
-    activate Ctrl
-    Ctrl->>MOrder: Order::findOrFail(15)
-    MOrder->>DB: SELECT * FROM orders WHERE id = 15;
-    DB-->>MOrder: Order record returned
-    MOrder-->>Ctrl: Order instance ($order)
+    Rutas -- "2. Asigna ruta de autenticación" --> AuthC
+    Rutas -- "2. Asigna ruta de administración" --> AdminC
+    Rutas -- "2. Asigna ruta de compras/catálogo" --> ShopC
 
-    Ctrl->>MPay: Payment::create(...)
-    MPay->>DB: INSERT INTO payments (...) VALUES (...)
-    DB-->>MPay: Created record (Generated ID)
-    MPay-->>Ctrl: Payment instance ($payment)
+    AuthC -- "3. Verifica credenciales" --> UserM
+    AdminC -- "3. Gestiona inventario" --> JewelM
+    ShopC -- "3. Consulta joyas / Crea pedidos" --> JewelM
+    ShopC -- "3. Procesa compras" --> OrderM
 
-    Ctrl->>MOrder: update status_id = 2 (Paid)
-    MOrder->>DB: UPDATE orders SET status_id = 2 WHERE id = 15;
+    UserM -. "Interactúa" .- DB
+    JewelM -. "Interactúa" .- DB
+    OrderM -. "Interactúa" .- DB
 
-    Ctrl->>View: view('payments.show', data)
-    activate View
-    Note over View: Blade compiles template into plain HTML5
-    View-->>Ctrl: Rendered plain HTML document
-    deactivate View
+    AuthC -- "4. Envía variables" ---> BladeViews
+    AdminC -- "4. Envía variables" ---> BladeViews
+    ShopC -- "4. Envía variables" ---> BladeViews
 
-    Ctrl-->>Client: HTTP 200 OK (Payment confirmation page)
-    deactivate Ctrl
-```
+    BladeViews -- "5. Renderiza vista final" --> Navegador
