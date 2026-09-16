@@ -11,7 +11,7 @@ This space gathers the architectural foundations, data design, interactions betw
 2. [Software Architecture](#-software-architecture)
    - [MVC Pattern Implementation](#mvc-pattern-implementation)
    - [Architecture & Request Cycle Diagram](#architecture--request-cycle-diagram)
-3. [Repository Structure](#-repository-structure)
+3. [Repository Structure](#-repository-structure.md)
 4. [Core System Modules](#-core-system-modules)
    - [1. Authentication, Profiles, and Roles](#1-authentication-profiles-and-roles)
    - [2. Jewelry Catalog and Dynamic Filtering](#2-jewelry-catalog-and-dynamic-filtering)
