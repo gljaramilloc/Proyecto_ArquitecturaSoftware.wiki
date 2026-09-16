@@ -7,7 +7,7 @@ Welcome to the official technical and architectural documentation for **JeWeblry
 ##  Documentation Index (Wiki Directory)
 
 ###  1. Team & Project Identity
-* [Team Name & Logo](Nombre-y-Logo-del-equipo) — Contributor profiles and project branding.
+* [Team Name & Logo](Team-name-and-Team-Logo.md) — Contributor profiles and project branding.
 
 ###  2. Requirements & Domain Modeling
 * [Definitive Verbal Model](Modelo-Verbal-Definitivo) — Business logic rules, functional specifications, and use cases.
