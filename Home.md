@@ -6,13 +6,14 @@ Bienvenido a la documentación técnica y arquitectónica oficial de **JeWeblryS
 
 ##  Tabla de Contenidos
 1. [Visión General del Sistema](#-1-visión-general-del-sistema)
-2. [Arquitectura de Software (MVC)](#-2-arquitectura-de-software-mvc)
-3. [Estructura del Proyecto](#-3-estructura-del-proyecto)
-4. [Módulos Principales](#-4-módulos-principales)
-5. [Modelo de Datos y Persistencia](#-5-modelo-de-datos-y-persistencia)
-6. [Guía de Instalación y Configuración Local](#-6-guía-de-instalación-y-configuración-local)
-7. [Estándares y Buenas Prácticas](#-7-estándares-y-buenas-prácticas)
-8. [Índice de Páginas de la Wiki](#-8-índice-de-páginas-de-la-wiki)
+2. Integrantes del equipo
+3. [Arquitectura de Software (MVC)](#-2-arquitectura-de-software-mvc)
+4. [Estructura del Proyecto](#-3-estructura-del-proyecto)
+5. [Módulos Principales](#-4-módulos-principales)
+6. [Modelo de Datos y Persistencia](#-5-modelo-de-datos-y-persistencia)
+7. [Guía de Instalación y Configuración Local](#-6-guía-de-instalación-y-configuración-local)
+8. [Estándares y Buenas Prácticas](#-7-estándares-y-buenas-prácticas)
+9. [Índice de Páginas de la Wiki](#-8-índice-de-páginas-de-la-wiki)
 
 ---
 
