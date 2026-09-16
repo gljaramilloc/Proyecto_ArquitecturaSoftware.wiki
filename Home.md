@@ -6,7 +6,7 @@ Bienvenido a la documentación técnica y arquitectónica oficial de **JeWeblryS
 
 ##  Tabla de Contenidos
 1. [Visión General del Sistema](#-1-visión-general-del-sistema)
-2. Integrantes del equipo
+2. [Integrantes del equipo]
 3. [Arquitectura de Software (MVC)](#-2-arquitectura-de-software-mvc)
 4. [Estructura del Proyecto](#-3-estructura-del-proyecto)
 5. [Módulos Principales](#-4-módulos-principales)
