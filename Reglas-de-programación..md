@@ -1,42 +1,42 @@
-# Guías de Arquitectura y Patrones
+# Architecture and Pattern Guidelines
 
-Este documento contiene únicamente los patrones arquitectónicos y las reglas de separación de responsabilidades del proyecto. Las reglas automáticas de formato PHP se documentan en [LARAVEL_PINT_GUIDELINES.md](LARAVEL_PINT_GUIDELINES.md).
+This document contains only the architectural patterns and separation-of-responsibilities rules for the project. Automatic PHP formatting rules are documented in [LARAVEL_PINT_GUIDELINES.md](LARAVEL_PINT_GUIDELINES.md).
 
-## Rutas
+## Routes
 
-En [JeWeblryStore/routes/web.php](JeWeblryStore/routes/web.php), las rutas solo deben dirigir las solicitudes hacia métodos de controladores.
+In [JeWeblryStore/routes/web.php](JeWeblryStore/routes/web.php), routes must only direct requests to controller methods.
 
-* No incluir lógica de negocio, cálculos, cierres que retornen vistas ni respuestas directas.
-* Mantener un único estilo de declaración de rutas en todo el proyecto.
-* Usar `Route::resource()` cuando el recurso implemente las cinco operaciones CRUD estándar: `index`, `create`, `store`, `show` y `destroy`.
+* Do not include business logic, calculations, closures that return views, or direct responses.
+* Maintain a single route declaration style throughout the project.
+* Use `Route::resource()` when the resource implements the five standard CRUD operations: `index`, `create`, `store`, `show`, and `destroy`.
 
-## Controladores
+## Controllers
 
-Los controladores coordinan la solicitud y delegan el trabajo a la capa correspondiente, sin contener elementos visuales ni HTML.
+Controllers coordinate the request and delegate work to the appropriate layer, without containing visual elements or HTML.
 
-* Empaquetar todos los datos enviados a una vista en un único arreglo asociativo, normalmente `$viewData`.
-* Declarar explícitamente los tipos de argumentos y el tipo de retorno de todos los métodos.
-* Delegar la validación de formularios a clases `Form Request` en `App\Http\Requests`.
-* Extraer la lógica repetida a una clase o servicio compartido.
-* Importar modelos, requests y clases con directivas `use` al inicio del archivo.
+* Package all data sent to a view into a single associative array, typically `$viewData`.
+* Explicitly declare argument types and the return type for all methods.
+* Delegate form validation to `Form Request` classes in `App\Http\Requests`.
+* Extract repeated logic into a shared class or service.
+* Import models, requests, and classes with `use` directives at the top of the file.
 
-## Modelos y encapsulamiento
+## Models and Encapsulation
 
-Los modelos de [JeWeblryStore/app/Models](JeWeblryStore/app/Models) son la frontera de acceso a los datos de Eloquent.
+The models in [JeWeblryStore/app/Models](JeWeblryStore/app/Models) are the access boundary for Eloquent data.
 
-* Incluir en la cabecera de cada modelo un docblock `@property` con todas sus columnas y tipos.
-* Definir getters y setters tradicionales para todos los atributos, incluyendo `createdAt`, `updatedAt` y las claves foráneas.
-* No acceder directamente a propiedades de un modelo. Leer mediante getters o `getAttribute()` y modificar mediante setters o `setAttribute()`.
-* Declarar explícitamente `$fillable` o `$guarded` para controlar la asignación masiva.
-* Encapsular las relaciones con getters explícitos, como `getComments()` o `getJewels()`, en lugar de consumir propiedades mágicas de Eloquent.
-* Aplicar carga ansiosa con `with([...])` antes de iterar relaciones para evitar consultas N+1.
+* Include an `@property` docblock at the top of each model listing all its columns and types.
+* Define traditional getters and setters for all attributes, including `createdAt`, `updatedAt`, and foreign keys.
+* Do not access a model's properties directly. Read via getters or `getAttribute()`, and modify via setters or `setAttribute()`.
+* Explicitly declare `$fillable` or `$guarded` to control mass assignment.
+* Encapsulate relationships with explicit getters, such as `getComments()` or `getJewels()`, instead of consuming Eloquent's magic properties.
+* Apply eager loading with `with([...])` before iterating relationships to avoid N+1 queries.
 
-## Vistas Blade
+## Blade Views
 
-Las vistas en [JeWeblryStore/resources/views](JeWeblryStore/resources/views) pertenecen exclusivamente a la capa de presentación.
+The views in [JeWeblryStore/resources/views](JeWeblryStore/resources/views) belong exclusively to the presentation layer.
 
-* Usar Blade y sus directivas; no escribir bloques de PHP puro.
-* Leer los atributos de modelos mediante sus getters y nunca mediante propiedades directas.
-* No incluir texto estático en el HTML. Usar archivos de traducción mediante `__('file.key')` o `@lang('file.key')`.
-* Todas las pantallas deben incluir el componente `<x-language-switch />`, preferiblemente desde el layout principal.
-* Las cadenas nuevas deben registrarse tanto en inglés como en español.
+* Use Blade and its directives; do not write plain PHP blocks.
+* Read model attributes through their getters, never through direct properties.
+* Do not include static text in the HTML. Use translation files via `__('file.key')` or `@lang('file.key')`.
+* All screens must include the `<x-language-switch />` component, preferably from the main layout.
+* New strings must be registered in both English and Spanish.
