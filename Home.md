@@ -28,11 +28,11 @@ Welcome to the official technical and architectural documentation for **JeWeblry
 * [Sequence Diagram Flow](https://github.com/gljaramilloc/Proyecto_ArquitecturaSoftware/wiki/Sequence_Diagram_Flow.md) — Request lifecycle execution and interaction trace.
 
 ###  5. Coding Standards & Guidelines
-* [Programming Style Guide](Guía-de-estilo-de-programación) — Naming conventions, code formatting, and PSR-12 compliance.
-* [Programming Rules](Reglas-de-programación.) — Technical constraints and team development rules.
+* [Programming Style Guide](https://github.com/gljaramilloc/Proyecto_ArquitecturaSoftware/wiki/Programming-Style-Guide) — Naming conventions, code formatting, and PSR-12 compliance.
+* [Programming Rules](https://github.com/gljaramilloc/Proyecto_ArquitecturaSoftware/wiki/Programming-Rules) — Technical constraints and team development rules.
 
 ###  6. Showcase & User Interface
-* [Screenshots](Pantallazos) — Visual walkthrough of the catalog, cart, checkout, and profile screens.
+* [Screenshots](https://github.com/gljaramilloc/Proyecto_ArquitecturaSoftware/wiki/Screenshots) — Visual walkthrough of the catalog, cart, checkout, and profile screens.
 
 ---
 
