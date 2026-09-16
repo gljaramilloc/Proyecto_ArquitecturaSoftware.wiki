@@ -1,0 +1,19 @@
+JeWeblryStore/
+├── app/
+│   ├── Http/
+│   │   ├── Controllers/     # Controladores del sistema y autenticación
+│   │   ├── Middleware/      # Filtros de peticiones HTTP
+│   │   └── Requests/        # Clases de validación de formularios
+│   └── Models/              # Clases de dominio y modelos Eloquent
+├── config/                  # Archivos de configuración general
+├── database/
+│   ├── factories/           # Generadores de datos para pruebas
+│   ├── migrations/          # Esquemas y evolución de base de datos
+│   └── seeders/             # Sembradores de datos iniciales
+├── resources/
+│   ├── scss/ / css/         # Estilos visuales del frontend
+│   ├── js/                  # Scripts del cliente
+│   └── views/               # Plantillas Blade (layouts, componentes, vistas)
+├── routes/
+│   └── web.php              # Definición de rutas y endpoints web
+└── tests/                   # Pruebas unitarias y de integración
