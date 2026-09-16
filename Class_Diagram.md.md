@@ -1,1 +1,1 @@
-<img width="1232" height="513" alt="Captura de pantalla 2026-09-15 192553" src="https://github.com/user-attachments/assets/ebc8e387-b798-4b17-b6bb-d76e28d2aa1b" />
+<img width="982" height="716" alt="lastest" src="https://github.com/user-attachments/assets/b10bf4ec-d866-4fc5-ab7f-9e72d831844f" />
