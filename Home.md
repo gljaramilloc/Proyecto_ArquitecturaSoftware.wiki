@@ -7,7 +7,7 @@ Welcome to the official technical and architectural documentation for **JeWeblry
 ##  Documentation Index (Wiki Directory)
 
 ###  1. Team & Project Identity
-* [Team Name & Logo](https://github.com/gljaramilloc/Proyecto_ArquitecturaSoftware.wiki.git) — Contributor profiles and project branding.
+* [Team Name & Logo](https://github.com/gljaramilloc/Proyecto_ArquitecturaSoftware/wiki/Team-name-and-Team-Logo) — Contributor profiles and project branding.
 
 ### 2. 👥 Team Members
 
@@ -19,13 +19,13 @@ Welcome to the official technical and architectural documentation for **JeWeblry
 | **Johan Mesa Vanegas** | Developer 3| [cirkandia) |
 
 ###  3. Requirements & Domain Modeling
-* [Definitive Verbal Model](Modelo-Verbal-Definitivo) — Business logic rules, functional specifications, and use cases.
-* [Interesting Features](Funcionalidades-Interesantes) — Key technical highlights and platform capabilities.
+* [Definitive Verbal Model](https://github.com/gljaramilloc/Proyecto_ArquitecturaSoftware/wiki/Definitive-Verbal-Model) — Business logic rules, functional specifications, and use cases.
+* [Interesting Features](https://github.com/gljaramilloc/Proyecto_ArquitecturaSoftware/wiki/Interesting-Features) — Key technical highlights and platform capabilities.
 
 ###  4. Software Architecture & UML Design
-* [MVC Architecture Diagram](Diagarama_MVC.md) — Interaction model across Routes, Controllers, Eloquent Models, and Blade Views.
-* [Class Diagram](Class_Diagram.md) — Domain class structure, entities, and database relationships.
-* [Sequence Diagram Flow](Sequence_Diagram_Flow.md) — Request lifecycle execution and interaction trace.
+* [MVC Architecture Diagram](https://github.com/gljaramilloc/Proyecto_ArquitecturaSoftware/wiki/MVC_Diagram.md) — Interaction model across Routes, Controllers, Eloquent Models, and Blade Views.
+* [Class Diagram](https://github.com/gljaramilloc/Proyecto_ArquitecturaSoftware/wiki/Class_Diagram.md) — Domain class structure, entities, and database relationships.
+* [Sequence Diagram Flow](https://github.com/gljaramilloc/Proyecto_ArquitecturaSoftware/wiki/Sequence_Diagram_Flow.md) — Request lifecycle execution and interaction trace.
 
 ###  5. Coding Standards & Guidelines
 * [Programming Style Guide](Guía-de-estilo-de-programación) — Naming conventions, code formatting, and PSR-12 compliance.
