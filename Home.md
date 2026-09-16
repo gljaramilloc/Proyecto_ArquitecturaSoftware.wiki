@@ -1,113 +1,42 @@
-#  JeWeblryStore — Core Documentation (Wiki)
+#  JeWeblryStore — Documentación Central (Wiki)
 
-Welcome to the official documentation and architectural hub for **JeWeblryStore**, an e-commerce web platform specialized in the exhibition, commercialization, and comprehensive management of fine jewelry pieces.
-
-This space gathers the architectural foundations, data design, interactions between Model-View-Controller (MVC) components, functional modules, and the technical guidelines required to understand, maintain, and scale the system.
+Bienvenido a la documentación técnica y arquitectónica oficial de **JeWeblryStore**, una plataforma web de comercio electrónico especializada en la exhibición, catalogación, comercialización y gestión integral de piezas de joyería fina.
 
 ---
 
-##  Table of Contents
-1. [System Overview](#-system-overview)
-2. [Software Architecture](#-software-architecture)
-   - [MVC Pattern Implementation](#mvc-pattern-implementation)
-   - [Architecture & Request Cycle Diagram](#architecture--request-cycle-diagram)
-3. [Repository Structure](#-repository-structure.md)
-4. [Core System Modules](#-core-system-modules)
-   - [1. Authentication, Profiles, and Roles](#1-authentication-profiles-and-roles)
-   - [2. Jewelry Catalog and Dynamic Filtering](#2-jewelry-catalog-and-dynamic-filtering)
-   - [3. In-Memory Session Shopping Cart](#3-in-memory-session-shopping-cart)
-   - [4. Order Management and Payment Gateway](#4-order-management-and-payment-gateway)
-   - [5. Administration Panel (Backoffice)](#5-administration-panel-backoffice)
-   - [6. Internationalization (i18n)](#6-internationalization-i18n)
-5. [Data Model and Database](#-data-model-and-database)
-   - [Entity-Relationship Diagram](#entity-relationship-diagram)
-   - [Entity Descriptions](#entity-descriptions)
-6. [High-Value Technical Features](#-high-value-technical-features)
-7. [Installation and Setup Guide](#-installation-and-setup-guide)
-8. [Coding Standards and Best Practices](#-coding-standards-and-best-practices)
-9. [Quality Assurance and Testing](#-quality-assurance-and-testing)
-10. [Wiki Page Index](#-wiki-page-index)
+##  Tabla de Contenidos
+1. [Visión General del Sistema](#-1-visión-general-del-sistema)
+2. [Arquitectura de Software (MVC)](#-2-arquitectura-de-software-mvc)
+3. [Estructura del Proyecto](#-3-estructura-del-proyecto)
+4. [Módulos Principales](#-4-módulos-principales)
+5. [Modelo de Datos y Persistencia](#-5-modelo-de-datos-y-persistencia)
+6. [Guía de Instalación y Configuración Local](#-6-guía-de-instalación-y-configuración-local)
+7. [Estándares y Buenas Prácticas](#-7-estándares-y-buenas-prácticas)
+8. [Índice de Páginas de la Wiki](#-8-índice-de-páginas-de-la-wiki)
 
 ---
 
-##  System Overview
+##  1. Visión General del Sistema
 
-**JeWeblryStore** was designed to offer a seamless, fast, and secure experience for both retail customers and inventory administrators. The solution implements:
+El sistema está diseñado bajo un enfoque modular, robusto y escalable para aplicaciones transaccionales de venta en línea:
 
-* **Reactive and Modular Front-End:** Rendered using the **Blade** templating engine, complemented by reusable modular components and optimized styling with SCSS/Vite.
-* **Robust Back-End:** Developed on the **Laravel 11** framework, applying single-responsibility principles, business logic encapsulation, and strict typing in PHP 8.2+.
-* **Hybrid Persistence:** Utilizing a relational database for permanent entities (users, products, orders, transactions) combined with the `session driver` for volatile transactions like the shopping cart.
+* **Back-End:** Desarrollado sobre **PHP 8.2+** utilizando el framework **Laravel 11**.
+* **Front-End:** Interfaz web renderizada en servidor mediante plantillas **Blade**, estilizada con **SCSS** y empaquetada con **Vite**.
+* **Persistencia y Sesiones:** 
+  * Base de datos relacional para entidades de negocio persistentes (usuarios, catálogo de productos, órdenes y pagos).
+  * Manejador de sesiones en memoria para transacciones intermedias y volátiles como el carrito de compras.
 
 ---
 
-##  Software Architecture
+##  2. Arquitectura de Software (MVC)
 
-### MVC Pattern Implementation
-The application adopts an architecture based on the decoupled **Model-View-Controller (MVC)** pattern, enhanced with auxiliary service and validation layers:
-
-1.  **Routing Layer (`routes/web.php`):** The entry point that intercepts every URI, verifies the localization middleware state (`SetLocale`), and directs traffic to the appropriate controller.
-2.  **Controller Layer (`app/Http/Controllers/`):** Coordinates user interaction. It extracts parameters from the HTTP request, invokes validation rules in Form Requests (`app/Http/Requests/`), requests operations from models, and selects the proper view.
-3.  **Model Layer (`app/Models/`):** Eloquent ORM classes that encapsulate business rules, local scopes (`active()`, `search()`), type casting, and database relationships (`hasMany`, `belongsTo`).
-4.  **View Layer (`resources/views/`):** Blade templates that structure the DOM, hierarchically organized into layouts (`layouts/app.blade.php`), module-specific views, and reusable components.
-5.  **Service Layer (`app/Services/`):** Handles specialized tasks isolated from web logic, such as image processing and uploading (`ImageUploadService`).
-
-### Architecture & Request Cycle Diagram
+La aplicación implementa el patrón de diseño **Modelo-Vista-Controlador (MVC)** nativo de Laravel, asegurando la separación clara de responsabilidades:
 
 ```mermaid
-flowchart TD
-    classDef client fill:#2C3E50,stroke:#fff,color:#fff,stroke-width:2px;
-    classDef router fill:#2980B9,stroke:#fff,color:#fff,stroke-width:2px;
-    classDef box fill:#1A252F,stroke:#4E5D6C,color:#ECF0F1;
-    classDef db fill:#D35400,stroke:#fff,color:#fff,stroke-width:2px;
-    classDef res fill:#27AE60,stroke:#fff,color:#fff,stroke-width:2px;
-
-    ClientIn((Web Browser<br>HTTP Request)):::client
-    Router([Web Router<br>routes/web.php]):::router
-
-    ClientIn --> Router
-
-    subgraph Controllers [1. Controller Layer - app/Http/Controllers/]
-        direction LR
-        AuthC[Auth Controllers]
-        AdminC[Admin Controllers]
-        ShopC[Shop Controllers]
-    end
-    class Controllers box
-
-    Router -->|/login, /register| AuthC
-    Router -->|/admin/*| AdminC
-    Router -->|/, /jewels, /cart, /orders| ShopC
-
-    subgraph Models [2. Eloquent Model Layer - app/Models/]
-        direction LR
-        UserM[User]
-        JewelM[Jewel & Category]
-        OrderM[Order & Payment]
-    end
-    class Models box
-
-    AuthC --> UserM
-    AdminC --> JewelM
-    ShopC --> JewelM & OrderM
-
-    DB[(Relational Database)]:::db
-    UserM & JewelM & OrderM <--> DB
-
-    subgraph Views [3. Presentation Layer - resources/views/]
-        direction LR
-        AuthV[Auth Views]
-        AdminV[Admin Views]
-        ShopV[Store & Home Views]
-    end
-    class Views box
-
-    AuthC --> AuthV
-    AdminC --> AdminV
-    ShopC --> ShopV
-
-    Response([Unified HTTP Response<br>HTML / CSS / JS]):::router
-    AuthV & AdminV & ShopV --> Response
-
-    ClientOut((Web Browser<br>Renders View)):::res
-    Response --> ClientOut
-```
+flowchart LR
+    Cliente([Navegador / Cliente]) -->|Petición HTTP| Router[Rutas: web.php]
+    Router -->|Middleware / Validación| Controller[Controladores]
+    Controller <-->|Consultas ORM| Model[Modelos Eloquent]
+    Model <-->|Persistencia SQL| DB[(Base de Datos)]
+    Controller -->|Inyección de Datos| View[Vistas Blade]
+    View -->|Respuesta HTML| Cliente
