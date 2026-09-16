@@ -9,25 +9,34 @@ Welcome to the official technical and architectural documentation for **JeWeblry
 ###  1. Team & Project Identity
 * [Team Name & Logo](https://github.com/gljaramilloc/Proyecto_ArquitecturaSoftware.wiki.git) — Contributor profiles and project branding.
 
-###  2. Requirements & Domain Modeling
+### 2. 👥 Team Members
+
+| Name | Role / Responsibility | GitHub Profile |
+| :--- | :--- | :--- |
+| **Samuel Madrid Ossa** | Backend / Architect | [HardlinePizza21) |
+| **David Felipe Rios ** | Developer 1| [davidfra2) |
+| **Gisel Lorena Jaramillo** | Developer 2 / Desing| [gljaramilloc) |
+| **Johan Mesa Vanegas** | Developer 3| [cirkandia) |
+
+###  3. Requirements & Domain Modeling
 * [Definitive Verbal Model](Modelo-Verbal-Definitivo) — Business logic rules, functional specifications, and use cases.
 * [Interesting Features](Funcionalidades-Interesantes) — Key technical highlights and platform capabilities.
 
-###  3. Software Architecture & UML Design
+###  4. Software Architecture & UML Design
 * [MVC Architecture Diagram](Diagarama_MVC.md) — Interaction model across Routes, Controllers, Eloquent Models, and Blade Views.
 * [Class Diagram](Class_Diagram.md) — Domain class structure, entities, and database relationships.
 * [Sequence Diagram Flow](Sequence_Diagram_Flow.md) — Request lifecycle execution and interaction trace.
 
-###  4. Coding Standards & Guidelines
+###  5. Coding Standards & Guidelines
 * [Programming Style Guide](Guía-de-estilo-de-programación) — Naming conventions, code formatting, and PSR-12 compliance.
 * [Programming Rules](Reglas-de-programación.) — Technical constraints and team development rules.
 
-###  5. Showcase & User Interface
+###  6. Showcase & User Interface
 * [Screenshots](Pantallazos) — Visual walkthrough of the catalog, cart, checkout, and profile screens.
 
 ---
 
-##  6. Software Architecture (MVC)
+##  7. Software Architecture (MVC)
 
 The application follows the native **Model-View-Controller (MVC)** architectural pattern in Laravel, ensuring clear separation of concerns:
 
