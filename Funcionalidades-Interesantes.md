@@ -4,11 +4,15 @@ Esta página documenta las cuatro funcionalidades principales del proyecto **JeW
 
 ---
 
-## 1. Búsqueda
-Permite a los usuarios filtrar y encontrar joyas específicas dentro del catálogo de la tienda, optimizando la experiencia de usuario al navegar por el inventario.
+## 1. Búsqueda por categoría y nombre
+Permite a los usuarios filtrar y encontrar joyas específicas dentro del catálogo de la tienda, ya sea por su nombre(completo o partes de el) o por categoría(se despliega un menú que muestra las categorías existentes en la página para que el usuario escoja una opción) optimizando la experiencia de usuario al navegar por el inventario.
 
-*   **Archivo:** `app/Http/Controllers/JewelController.php`
-*   **Línea exacta:** `[16]` (Método `index` o `search`)
+*   **Modelo:** `app/Models/Jewel.php `
+*   **Línea exacta:** `[202]` (Método `scopeSearch` )
+*   **Vista:** `resources/views/jewels/index.blade.php`
+*   **Línea exacta:** `[14]` (Formulario `<form>` de búsqueda)
+*   **Controlador:** `app/Http/Controllers/JewelController.php`
+*   **Línea exacta:** `[16]` (Método `index`)
 
 ## 2. Carrito de Compras (Sesión)
 Maneja la lógica para agregar o quitar joyas al carrito utilizando variables de sesión (`session()->put('cart', [...])`). Esta funcionalidad es dinámica y no requiere interactuar con una tabla en la base de datos hasta que el usuario decida pagar. Al hacer el *checkout*, el contenido íntegro del carrito se convierte en una entidad `Order` con sus correspondientes `OrderItem`.
