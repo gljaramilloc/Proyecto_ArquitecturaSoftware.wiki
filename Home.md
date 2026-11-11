@@ -38,13 +38,6 @@ Welcome to the official technical and architectural documentation for **JeWeblry
 
 ##  7. Software Architecture (MVC)
 
-The application follows the native **Model-View-Controller (MVC)** architectural pattern in Laravel, ensuring clear separation of concerns:
+[![Deployment Architecture — JeWeblryStore (GCP)](https://github.com/user-attachments/assets/73a093fe-e9ff-4cd7-9128-83382158df4c)](https://github.com/user-attachments/assets/73a093fe-e9ff-4cd7-9128-83382158df4c)
 
-```mermaid
-flowchart LR
-    Client([Browser / Client]) -->|HTTP Request| Router[Routes: web.php]
-    Router -->|Middleware / Validation| Controller[Controllers]
-    Controller <-->|ORM Queries| Model[Eloquent Models]
-    Model <-->|SQL Persistence| DB[(Database)]
-    Controller -->|Data Injection| View[Blade Views]
-    View -->|HTML Response| Client
+*Click the image to open it in full size.*
