@@ -1,28 +1,7 @@
-```mermaid
-graph TD
-    %% Entidades externas
-    Cliente((Navegador Web / Cliente))
-    BD[(Base de Datos)]
+## Deployment Architecture
 
-    %% Servidor y Arquitectura
-    subgraph Servidor [Servidor Web / Proyecto JeWeblryStore]
-        
-        Router([Enrutador<br>routes/web.php])
-        
-        subgraph Capas_MVC [Capas Modelo-Vista-Controlador]
-            Controlador(Controlador<br>app/Http/Controllers)
-            Modelo(Modelo Eloquent<br>app/Models)
-            Vista(Vista Blade<br>resources/views)
-        end
-    end
+[![Deployment Architecture — JeWeblryStore (GCP)](https://github.com/user-attachments/assets/73a093fe-e9ff-4cd7-9128-83382158df4c)](https://github.com/user-attachments/assets/73a093fe-e9ff-4cd7-9128-83382158df4c)
 
-    %% Flujo de la petición
-    Cliente -- "1. Envía Petición HTTP" ----> Router
-    Router -- "2. Asigna ruta y llama al método" ---> Controlador
-    
-    Controlador -- "3. Solicita/Actualiza datos" ---> Modelo
-    Modelo <--> |"4. Lee/Escribe"| BD
-    Modelo -- "5. Retorna Objetos/Colecciones" --> Controlador
-    
-    Controlador -- "6. Inyecta datos a la plantilla" --> Vista
-    Vista -- "7. Compila y devuelve HTML/CSS" --> Cliente
+*Click the image to open it in full size.*
+
+The **JeWeblryStore** platform is deployed on **Google Cloud Platform** behind a **single static IP** managed by an **Application Load Balancer** with a health check, which distributes incoming traffic across **2 e2-micro instances** (managed instance group) orchestrated with **Docker Swarm** (3 service replicas spread across the 2 nodes). Application data is persisted in **Cloud SQL (MySQL)** and files (jewel images and cheque PDFs) are stored in a **Cloud Storage bucket**, both shared by every replica. The application image is built by **GitHub Actions** on every push to `main` and published to **Docker Hub**, from where the instances pull it (CI/CD). The platform **consumes** a partner team's vehicle API (`/api/cars`) and **exposes** its own API to be consumed by another team through the load balancer's IP. The local development environment is reproduced with **docker-compose**.
